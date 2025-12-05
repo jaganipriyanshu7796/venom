@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Venom Voice Test</title>
+</head>
+<body>
+<h1>Venom Voice Test</h1>
+<button onclick="venomSpeak('Hello Rinkal! I am Milan!')">Speak</button>
+
+<script>
+function venomSpeak(message){
+    if('speechSynthesis' in window){
+        var msg = new SpeechSynthesisUtterance(message);
+        msg.pitch = 0.5;
+        msg.rate = 0.9;
+        window.speechSynthesis.speak(msg);
+    } else {
+        alert('Speech Synthesis not supported in your browser.');
+    }
+}
+</script>
+</body>
+</html>
